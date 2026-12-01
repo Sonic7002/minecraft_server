@@ -1,8 +1,6 @@
-
 #!/usr/bin/env bash
 
 set -euo pipefail
-
 cd "$(dirname "$0")"
 
 SESSION="minecraft"
@@ -12,6 +10,7 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
     exit 1
 fi
 
-tmux new-session -d -s "$SESSION" "./start.sh"
+tmux new-session -d -s "$SESSION" \
+    "bash -c './start.sh; echo; echo \"Server exited with code \$?. Press Enter to close.\"; read'"
 
-echo "Minecraft server launched in tmux."
+echo "Minecraft session created."
