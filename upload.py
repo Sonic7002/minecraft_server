@@ -22,7 +22,7 @@ try:
     # Upload to S3
     s3.upload_file(
         str(archive),
-        "minecraft",
+        "minecraft-worlds",
         f"backups/{filename}"
     )
 

@@ -7,7 +7,7 @@ load_dotenv()
 
 s3 = boto3.client("s3")
 
-BUCKET = "minecraft"
+BUCKET = "minecraft-worlds"
 BACKUP_DIR = "backups/"
 ARCHIVE = Path("latest_backup.tar.gz")
 WORLD_DIR = Path(".")
