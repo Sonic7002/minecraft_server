@@ -16,8 +16,9 @@ curl -fL --retry 3 -o server.jar \
 https://piston-data.mojang.com/v1/objects/64bb6d763bed0a9f1d632ec347938594144943ed/server.jar
 
 # Install Playit
-echo "Installing localtonet agent..."
-curl -fsSL https://localtonet.com/install.sh | sh
+echo "Installing Playit agent..."
+
+curl -O https://builds.playit.gg/2.1.0/playit-linux-amd64
 
 # Install Python dependencies
 apt install -y python3 python3-venv python3-pip
@@ -35,5 +36,7 @@ java -version
 python3 --version
 
 .venv/bin/python download.py
+
+chmod +x 
 
 echo "Environment setup complete!"
