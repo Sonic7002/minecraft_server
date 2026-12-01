@@ -26,8 +26,14 @@ python3 -m venv .venv
 
 pip install -r requirements.txt
 
-echo "Environment setup complete!"
+echo "Fetching latest world"
 
 java -version
 playit --version
 python3  --version
+
+source .venv/bin/activate
+python3 download.py
+deactivate
+
+echo "Environment setup complete!"

@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 SESSION="minecraft"
@@ -16,3 +15,9 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
 else
     echo "Minecraft server is not running."
 fi
+
+echo "Creating backup"
+
+source .venv/bin/activate
+python3 upload.py
+deactivate
