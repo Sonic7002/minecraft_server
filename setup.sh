@@ -37,6 +37,20 @@ python3 --version
 
 .venv/bin/python download.py
 
-chmod +x 
+# Configure GitHub Codespaces auto-start
+echo "Configuring Codespaces startup..."
+
+mkdir -p .devcontainer
+
+cat > .devcontainer/devcontainer.json <<'EOF'
+{
+  "name": "Minecraft Server",
+  "postStartCommand": "nohup bash -c 'cd /workspaces/minecraft_server && ./launch.sh' >/tmp/launch.log 2>&1 &"
+}
+EOF
+
+chmod +x launch.sh
+
+echo "Codespaces startup configured!"
 
 echo "Environment setup complete!"
