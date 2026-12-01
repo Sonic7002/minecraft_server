@@ -1,6 +1,9 @@
 import boto3
 import tarfile
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 s3 = boto3.client("s3")
 
