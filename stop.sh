@@ -1,13 +1,18 @@
+
 #!/usr/bin/env bash
+set -euo pipefail
 
-SESSION="minecraft"
+MINECRAFT_SESSION="minecraft"
+TUNNEL_SESSION="tunnel"
 
-if tmux has-session -t "$SESSION" 2>/dev/null; then
+# Stop Minecraft gracefully
+if tmux has-session -t "$MINECRAFT_SESSION" 2>/dev/null; then
     echo "Stopping Minecraft server..."
-    tmux send-keys -t "$SESSION" "stop" Enter
+
+    tmux send-keys -t "$MINECRAFT_SESSION" "stop" Enter
 
     # Wait for server process to exit
-    while tmux has-session -t "$SESSION" 2>/dev/null; do
+    while tmux has-session -t "$MINECRAFT_SESSION" 2>/dev/null; do
         sleep 2
     done
 
@@ -16,6 +21,20 @@ else
     echo "Minecraft server is not running."
 fi
 
-echo "Creating backup"
+# Stop Playit tunnel
+if tmux has-session -t "$TUNNEL_SESSION" 2>/dev/null; then
+    echo "Stopping Playit tunnel..."
+
+    tmux kill-session -t "$TUNNEL_SESSION"
+
+    echo "Playit tunnel stopped."
+else
+    echo "Playit tunnel is not running."
+fi
+
+# Create backup
+echo "Creating backup..."
 
 .venv/bin/python upload.py
+
+echo "Shutdown and backup complete."
