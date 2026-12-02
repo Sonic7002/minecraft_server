@@ -37,7 +37,7 @@ command -v tmux >/dev/null || {
 }
 
 # Prepare Playit
-chmod +x "$PLAYIT_BINARY"
+sudo chmod +x "$PLAYIT_BINARY"
 mkdir -p "$SOCKET_DIR"
 
 echo "Starting Playit tunnel..."
