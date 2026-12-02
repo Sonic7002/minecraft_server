@@ -1,11 +1,9 @@
-
 #!/usr/bin/env bash
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
 SESSION="tunnel"
-SOCKET="/tmp/playit/playitd.sock"
 
 # Load environment variables
 if [[ ! -f .env ]]; then
@@ -34,7 +32,7 @@ command -v tmux >/dev/null || {
     exit 1
 }
 
-chmod +x ./playit-linux-amd64
+sudo chmod +x playit-linux-amd64
 mkdir -p /tmp/playit
 
 # Prevent duplicate sessions
@@ -44,8 +42,10 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
 fi
 
 # Start Playit in tmux
+mkdir -p /tmp/playit
+
 tmux new-session -d -s "$SESSION" \
-    "bash -c 'set -a; source .env; set +a; ./playit-linux-amd64 --secret \"\$PLAYIT_SECRET\" --socket-path $SOCKET; code=\$?; echo; echo \"Playit exited with code \$code\"; exec bash -i'"
+  "bash -c 'set -a; source .env; set +a; ./playit-linux-amd64 --secret \"\$PLAYIT_SECRET\" --socket-path /tmp/playit/playitd.sock; code=\$?; echo; echo \"Playit exited with code \$code\"; exec bash -i'"
 
 echo "Playit started in tmux session '$SESSION'."
 echo "Attach: tmux attach -t $SESSION"
