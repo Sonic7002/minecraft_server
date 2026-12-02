@@ -1,65 +1,45 @@
+
 #!/usr/bin/env bash
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-SESSION="minecraft"
-SERVER_JAR="server.jar"
-MIN_RAM="2G"
-MAX_RAM="6G"
-
-sudo chown -R "$(whoami):$(whoami)" .
-
-echo "Starting Minecraft environment..."
+MINECRAFT_SESSION="minecraft"
+TUNNEL_SESSION="tunnel"
 
 # Check dependencies
-command -v java >/dev/null || {
-    echo "Error: Java is not installed."
-    exit 1
-}
-
 command -v tmux >/dev/null || {
     echo "Error: tmux is not installed."
     exit 1
 }
 
-[[ -f "$SERVER_JAR" ]] || {
-    echo "Error: $SERVER_JAR not found."
-    exit 1
-}
-
-# Start Playit
-echo "Starting Playit tunnel..."
-./tunnel.sh
-
-# Fix Minecraft world permissions if needed
-if [[ -d world && ! -w world ]]; then
-    echo "World directory is not writable. Fixing ownership..."
-
-    sudo chown -R "$(id -un):$(id -gn)" world
-
-    if [[ ! -w world ]]; then
-        echo "Error: Unable to fix world permissions."
+# Check scripts
+for script in start.sh tunnel.sh; do
+    [[ -f "$script" ]] || {
+        echo "Error: $script not found."
         exit 1
-    fi
-
-    echo "World ownership fixed."
-fi
-
-# Prevent duplicate Minecraft sessions
-if tmux has-session -t "$SESSION" 2>/dev/null; then
-    echo "Minecraft server is already running."
-    echo "Attach: tmux attach -t $SESSION"
-    exit 0
-fi
+    }
+    chmod +x "$script"
+done
 
 # Start Minecraft
-echo "Starting Minecraft server..."
+if tmux has-session -t "$MINECRAFT_SESSION" 2>/dev/null; then
+    echo "Minecraft is already running."
+else
+    echo "Starting Minecraft..."
+    tmux new-session -d -s "$MINECRAFT_SESSION" "./start.sh"
+fi
 
-tmux new-session -d -s "$SESSION" \
-    "java -Xms$MIN_RAM -Xmx$MAX_RAM -jar $SERVER_JAR nogui"
+# Start Playit
+if tmux has-session -t "$TUNNEL_SESSION" 2>/dev/null; then
+    echo "Playit tunnel is already running."
+else
+    echo "Starting Playit..."
+    tmux new-session -d -s "$TUNNEL_SESSION" "./tunnel.sh"
+fi
 
-echo "Minecraft session created."
+echo
+echo "Startup complete."
 echo
 echo "Available sessions:"
 tmux ls
