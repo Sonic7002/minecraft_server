@@ -18,5 +18,4 @@ fi
 
 echo "Creating backup"
 
-source .venv/bin/activate
-venv/bin/python upload.py
+.venv/bin/python upload.py
