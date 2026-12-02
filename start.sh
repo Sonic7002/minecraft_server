@@ -21,6 +21,10 @@ if [ ! -f "$SERVER_JAR" ]; then
     exit 1
 fi
 
+sudo chown -R "$(whoami):$(whoami)" .
+
+chmod -R u+rwX .
+
 # Accept Minecraft EULA
 echo "eula=true" > eula.txt
 

@@ -8,6 +8,8 @@ SERVER_JAR="server.jar"
 MIN_RAM="2G"
 MAX_RAM="6G"
 
+sudo chown -R "$(whoami):$(whoami)" .
+
 echo "Starting Minecraft environment..."
 
 # Check dependencies
